@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TN Class 10 Science AI Tutor (Samacheer Kalvi)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- MiniSearch (Fast Client-side Full-Text Search) -->
+  <script src="https://cdn.jsdelivr.net/npm/minisearch@7.1.0/dist/umd/index.min.js"></script>
+
+  <!-- Marked for Markdown Parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- KaTeX for Science Formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col h-screen font-sans">
+
+  <!-- Top Header -->
+  <header class="bg-indigo-700 text-white px-6 py-4 flex items-center justify-between shadow-md">
+    <div class="flex items-center space-x-3">
+      <div class="bg-indigo-600 p-2 rounded-lg font-bold text-xl">🔬</div>
+      <div>
+        <h1 class="font-bold text-lg leading-tight">TN Class 10 Science AI</h1>
+        <p class="text-xs text-indigo-200">Samacheer Kalvi • Textbook Grounded Assistant</p>
+      </div>
+    </div>
+
+    <!-- Medium Toggle -->
+    <div class="flex items-center space-x-2 bg-indigo-800/60 p-1 rounded-lg">
+      <button id="btn-em" onclick="setMedium('EM')" class="px-3 py-1 rounded text-xs font-semibold bg-white text-indigo-700 shadow transition">English</button>
+      <button id="btn-tm" onclick="setMedium('TM')" class="px-3 py-1 rounded text-xs font-semibold text-indigo-200 hover:text-white transition">தமிழ் வழி</button>
+    </div>
+  </header>
+
+  <!-- Chat Log Container -->
+  <main id="chat-container" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 max-w-4xl w-full mx-auto">
+    <!-- Welcome Card -->
+    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm text-sm text-slate-600 space-y-2">
+      <p class="font-medium text-slate-800" id="welcome-msg">
+        👋 Welcome! Ask any physics, chemistry, or biology question from the TN Class 10 textbook.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-2 text-xs" id="quick-prompts">
+        <button onclick="sendQuickPrompt('State Newton\'s Second Law of Motion.')" class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full border border-indigo-100 hover:bg-indigo-100">
+          Newton's 2nd Law
+        </button>
+        <button onclick="sendQuickPrompt('Explain Snell\'s law of refraction.')" class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full border border-indigo-100 hover:bg-indigo-100">
+          Snell's Law
+        </button>
+        <button onclick="sendQuickPrompt('What is the difference between Avogadro law and atomicity?')" class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full border border-indigo-100 hover:bg-indigo-100">
+          Avogadro Law
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Input Footer -->
+  <footer class="bg-white border-t border-slate-200 p-4 shadow-inner">
+    <div class="max-w-4xl mx-auto flex items-end space-x-2">
+      <textarea
+        id="user-input"
+        rows="1"
+        placeholder="Ask a question from Class 10 Science..."
+        class="flex-1 resize-none border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+        onkeydown="handleKeyDown(event)"
+      ></textarea>
+      <button
+        id="send-btn"
+        onclick="sendMessage()"
+        class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-xl font-medium text-sm transition flex items-center justify-center disabled:opacity-50"
+      >
+        <span>Send</span>
+      </button>
+    </div>
+    <div class="max-w-4xl mx-auto flex justify-between items-center text-[11px] text-slate-400 mt-2 px-1">
+      <span id="index-status">Loading textbook index...</span>
+      <span>Gemini 2.0 Flash • TN SCERT</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

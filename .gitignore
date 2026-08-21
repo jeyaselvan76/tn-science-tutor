@@ -1,0 +1,13 @@
+# Virtual environments
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Large raw textbook PDFs (to stay under GitHub file size limits)
+data/raw/
+*.pdf
+
+# System & editor metadata
+.DS_Store
+.vscode/
